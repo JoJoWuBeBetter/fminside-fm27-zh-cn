@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FMInside FM27 球员数据库简体中文
 // @namespace    https://fminside.net/
-// @version      1.4.2
+// @version      1.4.3
 // @description  汉化 FM27 球员资料、搜索和比较页的固定标签，为位置缩写补充中文提示。
 // @homepageURL  https://github.com/JoJoWuBeBetter/fminside-fm27-zh-cn
 // @supportURL   https://github.com/JoJoWuBeBetter/fminside-fm27-zh-cn/issues
@@ -211,7 +211,7 @@
     'player attribute profile': '球员属性概览', 'fminside score': 'FMInside 评分',
     'fminside estimate': 'FMInside 估值', 'more information': '更多信息',
     'find players for this role': '查找适合此角色的球员', 'open in role calculator': '在角色计算器中打开',
-    'key': '关键', 'preferred': '优先', '(key)': '（关键）', '(preferred)': '（优先）',
+    'key': '关键', 'preferred': '优先', '(key)': '关键', '(preferred)': '优先',
     'preferred moves': '球员习惯', 'view all player preferred moves': '查看所有球员习惯',
     'all preferred moves': '全部球员习惯', 'movement & positioning': '跑动与站位',
     'passing & creation': '传球与机会创造', 'shooting': '射门',
@@ -589,16 +589,37 @@
     if (profilePage) {
       style.textContent += `
         #player_stats :is(.profile-stat-group, .profile-set-pieces, .profile-importance-key) {
-          --profile-key-bg: #ffedef;
-          --profile-key-fg: #b4232a;
-          --profile-preferred-bg: #fff4c2;
-          --profile-preferred-fg: #916000;
+          --profile-key-bg: #fff1f2;
+          --profile-key-fg: #a61b35;
+          --profile-preferred-bg: #f5f6f8;
+          --profile-preferred-fg: #596273;
         }
         html[data-theme="dark"] #player_stats :is(.profile-stat-group, .profile-set-pieces, .profile-importance-key) {
-          --profile-key-bg: #48262b;
-          --profile-key-fg: #ff8790;
-          --profile-preferred-bg: #453715;
-          --profile-preferred-fg: #f4cc55;
+          --profile-key-bg: #40252d;
+          --profile-key-fg: #ff9aa8;
+          --profile-preferred-bg: #262a31;
+          --profile-preferred-fg: #a7b0bf;
+        }
+        #player_stats tr[data-importance="key"] > .profile-stat-name {
+          box-shadow: inset 2px 0 var(--profile-key-fg);
+          font-weight: 700;
+        }
+        #player_stats tr:is([data-importance="key"], [data-importance="preferred"]) .profile-importance-label {
+          position: static;
+          display: inline-block;
+          width: auto;
+          height: auto;
+          margin-inline-start: 0.4em;
+          overflow: visible;
+          clip-path: none;
+          white-space: nowrap;
+          font-size: 11px;
+        }
+        #player_stats tr[data-importance="key"] .profile-importance-label {
+          color: var(--profile-key-fg);
+        }
+        #player_stats tr[data-importance="preferred"] .profile-importance-label {
+          color: var(--profile-preferred-fg);
         }
       `;
     }
