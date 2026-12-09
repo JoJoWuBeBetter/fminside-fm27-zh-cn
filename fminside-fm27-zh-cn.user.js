@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FMInside FM27 球员数据库简体中文
 // @namespace    https://fminside.net/
-// @version      1.4.1
+// @version      1.4.2
 // @description  汉化 FM27 球员资料、搜索和比较页的固定标签，为位置缩写补充中文提示。
 // @homepageURL  https://github.com/JoJoWuBeBetter/fminside-fm27-zh-cn
 // @supportURL   https://github.com/JoJoWuBeBetter/fminside-fm27-zh-cn/issues
@@ -568,7 +568,7 @@
     });
   }
 
-  function installTypography() {
+  function installStyles() {
     const style = document.createElement('style');
     style.textContent = `
       @font-face {
@@ -586,6 +586,22 @@
         line-height: 1.6;
       }
     `;
+    if (profilePage) {
+      style.textContent += `
+        #player_stats :is(.profile-stat-group, .profile-set-pieces, .profile-importance-key) {
+          --profile-key-bg: #ffedef;
+          --profile-key-fg: #b4232a;
+          --profile-preferred-bg: #fff4c2;
+          --profile-preferred-fg: #916000;
+        }
+        html[data-theme="dark"] #player_stats :is(.profile-stat-group, .profile-set-pieces, .profile-importance-key) {
+          --profile-key-bg: #48262b;
+          --profile-key-fg: #ff8790;
+          --profile-preferred-bg: #453715;
+          --profile-preferred-fg: #f4cc55;
+        }
+      `;
+    }
     document.head.append(style);
   }
 
@@ -599,7 +615,7 @@
         if (event.target.matches(databaseSelector)) scheduleTranslation();
       });
     }
-    installTypography();
+    installStyles();
     update();
   }
 
