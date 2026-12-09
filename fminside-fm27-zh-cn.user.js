@@ -1,7 +1,8 @@
 // ==UserScript==
 // @name         FMInside FM27 球员数据库简体中文
 // @namespace    https://fminside.net/
-// @version      1.4.4
+// @version      1.4.5
+// @author       JoJoWuBeBetter
 // @description  汉化 FM27 球员资料、搜索和比较页的固定标签，为位置缩写补充中文提示。
 // @homepageURL  https://github.com/JoJoWuBeBetter/fminside-fm27-zh-cn
 // @supportURL   https://github.com/JoJoWuBeBetter/fminside-fm27-zh-cn/issues
